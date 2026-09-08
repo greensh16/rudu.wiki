@@ -26,6 +26,18 @@ Add `~/bin` to your `PATH` if it is not already there. On a shared HPC system th
 
 > Checksum files are published from v1.5.0 onward. Earlier releases ship the binaries only.
 
+## From crates.io
+
+```bash
+cargo install rudu-hpc
+```
+
+The package is named **`rudu-hpc`**, but the installed command is still `rudu`.
+See [the naming note](#the-crate-is-rudu-hpc-not-rudu) below.
+
+Requires a Rust toolchain. On an HPC login node without one, use the pre-built
+binaries above.
+
 ## From source
 
 Requires a Rust toolchain (edition 2024, so Rust 1.85+; the code uses let-chains, which need 1.88+).
@@ -38,9 +50,31 @@ cargo build --release
 cargo install --path .   # or install to ~/.cargo/bin
 ```
 
-## ⚠️ Do not `cargo install rudu`
+## The crate is `rudu-hpc`, not `rudu`
 
-The name `rudu` on crates.io belongs to **a different, unrelated project**. Running `cargo install rudu` will install that tool, not this one. Install from a release binary or from source as above.
+[![crates.io](https://img.shields.io/crates/v/rudu-hpc)](https://crates.io/crates/rudu-hpc)
+[![docs.rs](https://img.shields.io/docsrs/rudu-hpc)](https://docs.rs/rudu-hpc)
+
+⚠️ **Install `rudu-hpc`, not `rudu`.**
+
+```bash
+cargo install rudu-hpc     # ✅ this project
+cargo install rudu         # ❌ an unrelated project by another author
+```
+
+The name `rudu` on crates.io was already taken by a different, unrelated tool
+before this project was published, so this crate is published as `rudu-hpc`.
+
+Only the *package* name changed. Everything else is unaffected:
+
+| | Name |
+|---|---|
+| crates.io package | `rudu-hpc` |
+| Installed command | `rudu` |
+| Library crate (`use rudu::...`) | `rudu` |
+| Cache directory | `~/.cache/rudu/` |
+
+API documentation is published at **[docs.rs/rudu-hpc](https://docs.rs/rudu-hpc)**.
 
 ## Verify
 

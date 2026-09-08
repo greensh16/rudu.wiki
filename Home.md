@@ -10,6 +10,12 @@ rudu /scratch/ab12/$USER --older-than 100 --sort size
 
 > Lists exactly what a 100-day purge will delete, largest first.
 
+```bash
+cargo install rudu-hpc     # the package is rudu-hpc; the command is rudu
+```
+
+Or grab a pre-built binary from [Releases](https://github.com/greensh16/rudu/releases) — see [[Installation]].
+
 ---
 
 ## Start here

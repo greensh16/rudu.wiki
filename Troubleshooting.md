@@ -65,7 +65,14 @@ The UID has no passwd entry — a deleted account, or an NSS/LDAP lookup that fa
 
 ## `cargo install rudu` installed the wrong tool
 
-The crates.io name `rudu` belongs to an unrelated project. See [[Installation]] — use a release binary or build from source.
+The crates.io name `rudu` belongs to an unrelated project by another author. This project is published as **`rudu-hpc`**:
+
+```bash
+cargo uninstall rudu
+cargo install rudu-hpc
+```
+
+The installed command is still `rudu` either way, so check which one you have with `rudu --version` — this project reports `rudu 1.5.0` or later. See [[Installation]].
 
 ## Slow on a network filesystem
 
