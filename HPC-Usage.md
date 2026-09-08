@@ -2,6 +2,14 @@
 
 `rudu` was built for shared clusters: large trees, memory-limited batch jobs, and scratch filesystems with purge policies.
 
+## Use the static binary
+
+Take `rudu-linux-x86_64` from [Releases](https://github.com/greensh16/rudu/releases/latest)
+— it is statically linked (musl) with no libc dependency, so it runs on the
+older enterprise Linux that clusters use. A glibc-linked build fails on, for
+example, NCI's Gadi (Rocky 8, glibc 2.28) with `GLIBC_2.34 not found`. See
+[[Installation]].
+
 ## Memory limiting
 
 Batch schedulers kill jobs that exceed their memory request. `--memory-limit` makes `rudu` degrade instead:

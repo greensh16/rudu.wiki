@@ -4,11 +4,17 @@
 
 Every tagged release publishes static binaries plus SHA256 checksums on the [Releases page](https://github.com/greensh16/rudu/releases).
 
-| Asset | Target |
-|---|---|
-| `rudu-linux-x86_64` | Linux, Intel/AMD 64-bit |
-| `rudu-linux-aarch64` | Linux, ARM64 |
-| `rudu-macos-arm64` | macOS, Apple Silicon |
+| Asset | Target | Linkage |
+|---|---|---|
+| `rudu-linux-x86_64` | Linux, Intel/AMD 64-bit | **static (musl)** — no glibc needed |
+| `rudu-linux-aarch64` | Linux, ARM64 | **static (musl)** — no glibc needed |
+| `rudu-linux-x86_64-gnu` | Linux, Intel/AMD 64-bit | dynamic, needs glibc ≥ 2.35 |
+| `rudu-macos-arm64` | macOS, Apple Silicon | — |
+
+**On an HPC system, take `rudu-linux-x86_64`.** It is statically linked and has
+no libc dependency, so it runs on the older enterprise Linux these systems use.
+The `-gnu` build is only worth taking on a modern distro, where glibc's
+allocator is somewhat faster under heavy multi-threaded work.
 
 ```bash
 VERSION=v1.5.0

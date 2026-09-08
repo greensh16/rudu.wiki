@@ -11,6 +11,36 @@ rudu "$target"
 
 The same applies to directories you lack permission to read: they are skipped silently, so totals under them will be understated. Run as a user who can read the tree.
 
+## `GLIBC_2.xx not found` on startup
+
+```
+./rudu-linux-x86_64: /lib64/libc.so.6: version `GLIBC_2.34' not found
+```
+
+You have a **glibc-linked** binary on a system with an older glibc. HPC systems
+run well behind: NCI's Gadi is Rocky 8 with glibc 2.28, while the binary was
+built against 2.35.
+
+Take the statically linked build instead — from v1.5.0 the default Linux assets
+(`rudu-linux-x86_64`, `rudu-linux-aarch64`) are static musl binaries with no
+libc dependency at all:
+
+```bash
+curl -LO https://github.com/greensh16/rudu/releases/latest/download/rudu-linux-x86_64
+chmod +x rudu-linux-x86_64 && ./rudu-linux-x86_64 --version
+```
+
+Only the suffixed `rudu-linux-x86_64-gnu` asset needs a modern glibc. Check what
+your system has with `ldd --version`.
+
+To confirm a binary is static: `file rudu-linux-x86_64` should say
+`statically linked` (or `static-pie linked`), and `ldd rudu-linux-x86_64` should
+report `not a dynamic executable`.
+
+> `--show-owner` still works on the static build. Static musl cannot do
+> NSS/LDAP lookups through `getpwuid_r`, so rudu falls back to the system
+> `getent` binary and caches each UID it resolves.
+
 ## Numbers disagree with `du`
 
 `rudu` and `du` should agree — both report `st_blocks × 512`, never follow symlinks, count each hard-linked inode once, and include each directory's own blocks. If they differ, check:
