@@ -109,3 +109,9 @@ rudu /scratch/ab12/$USER --show-atime --no-cache --output audit-$(date +%F).csv
 ```
 
 Step 3 uses `--no-cache` deliberately: cached access times can be stale, and this is the number you are about to act on. See [[Caching]].
+
+## Group stocktakes
+
+To survey a whole group's storage across several projects at once — who owns
+what, how much is cold, who is using the inodes — see [[Stocktake Reports]],
+which includes a Gadi PBS script.

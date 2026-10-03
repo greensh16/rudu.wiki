@@ -2,9 +2,10 @@
 
 ```
 rudu [OPTIONS] [PATH]
+rudu --report <FILE> [--source <[LABEL=]PATH>...] [OPTIONS]
 ```
 
-`PATH` defaults to the current directory.
+`PATH` defaults to the current directory. The second form writes an HTML stocktake report instead of a table; see [[Stocktake Reports]].
 
 ## Options
 
@@ -21,6 +22,9 @@ rudu [OPTIONS] [PATH]
 | `--purge-days <DAYS>` | `100` | Access-age threshold for "at risk" reporting |
 | `--older-than <DAYS>` | none | Only show entries not accessed in DAYS days (implies `--show-atime`) |
 | `--output <FILE>` | stdout table | Write CSV to FILE instead of a terminal table |
+| `--report <FILE>` | none | Write an HTML stocktake report to FILE instead of a table (see [[Stocktake Reports]]) |
+| `--source <[LABEL=]PATH>...` | PATH | Data sources for `--report`; requires `--report` |
+| `--report-title <TEXT>` | `Data Stocktake` | Title of the `--report` page |
 | `--threads <N>` | all cores | Limit worker threads |
 | `--memory-limit <MB>` | none | Cap memory use; degrades gracefully (see [[HPC Usage]]) |
 | `--no-cache` | off | Ignore and do not write the cache; force a full rescan |
@@ -55,10 +59,11 @@ Not shown in `--help`; behaviour may change.
 | Code | Meaning |
 |---|---|
 | `0` | Scan completed — **including when the path does not exist**, and when a memory limit truncated the results (a warning goes to stderr) |
-| `1` | Runtime error, e.g. `--threads 0`, or the `--output` file could not be created |
-| `2` | Argument parsing or validation failed, e.g. an unknown flag or `--min-size 10flurbs` |
+| `1` | Runtime error, e.g. `--threads 0`, the `--output` file could not be created, or a `--report` source is missing or has a duplicate label |
+| `2` | Argument parsing or validation failed, e.g. an unknown flag, `--min-size 10flurbs`, `--source` without `--report`, or `--report` with `--output` |
 
-> **Watch out:** scanning a path that does not exist is **not** an error. The
+> **Watch out:** scanning a path that does not exist is **not** an error
+> (except for `--report` sources, which are checked up front). The
 > walker skips entries it cannot read, so a typo produces an empty result and
 > exit code `0`. If a script depends on the path existing, test for it first:
 >

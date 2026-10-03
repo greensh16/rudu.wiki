@@ -8,6 +8,7 @@
 
 **Guides**
 - [[Scratch Purge Policies]]
+- [[Stocktake Reports]]
 - [[Filtering]]
 - [[Caching]]
 - [[HPC Usage]]

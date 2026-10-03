@@ -25,6 +25,7 @@ Or grab a pre-built binary from [Releases](https://github.com/greensh16/rudu/rel
 | Install it | [[Installation]] |
 | See every flag | [[CLI Reference]] |
 | Find what a scratch purge will delete | [[Scratch Purge Policies]] |
+| Report who owns the data across several projects | [[Stocktake Reports]] |
 | Hide noise — small files, `.git`, deep trees | [[Filtering]] |
 | Understand why the second run is instant | [[Caching]] |
 | Run it inside a SLURM/PBS job | [[HPC Usage]] |
@@ -40,8 +41,9 @@ Or grab a pre-built binary from [Releases](https://github.com/greensh16/rudu/rel
 - **Parallel traversal** via `rayon`, with a configurable thread pool.
 - **Incremental cache** — unchanged subtrees are skipped on repeat scans.
 - **Access-age reporting** — `--show-atime` shows how long since data was *read*, which is what scratch purge policies act on. `du` cannot tell you this.
+- **Stocktake reports** — `--report` scans several data sources and writes one HTML page of storage, inodes and access age per owner and per source.
 - **Memory ceiling** — `--memory-limit MB` degrades gracefully instead of being OOM-killed in a batch job.
-- **Structured output** — CSV with a stable schema, plus per-phase timings with `--profile`.
+- **Structured output** — CSV with a stable schema, an HTML stocktake report, plus per-phase timings with `--profile`.
 
 It matches `du` where it counts: symlinks are never followed, hard links are counted once, and each directory's own inode blocks are included in its total.
 

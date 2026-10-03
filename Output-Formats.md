@@ -84,6 +84,35 @@ awk -F, 'NR>1 && $1=="FILE" && $9>=100 {print $2, $5}' audit.csv | sort -rn | he
 
 > Directory rows aggregate the files beneath them. Filter to `entry_type == "FILE"` before summing, or you will count every byte many times over.
 
+## HTML stocktake report
+
+```bash
+rudu --report stocktake.html --source /g/data/gb02 /g/data/if69
+```
+
+A single self-contained HTML page — summary tiles, a bar per source, an
+interactive per-owner chart and a sortable table — instead of the terminal
+table. Nothing is written to stdout; progress and a one-line-per-source summary
+go to stderr. See [[Stocktake Reports]].
+
+The aggregated numbers are embedded in the page as JSON, so a script can read
+them back without re-scanning:
+
+```python
+import json, re
+
+html = open("stocktake.html").read()
+data = json.loads(re.search(r'id="data">(.*?)</script>', html, re.S).group(1))
+
+for s in data["sources"]:
+    print(s["label"], s["bytes"], s["stale"], s["inodes"])
+for o in data["owners"]:          # o["b"] / o["i"]: bytes / inodes by source label
+    print(o["o"], sum(o["b"].values()), o["stale"], o["files"], o["dirs"])
+```
+
+Treat this as a convenience, not a stable schema — it is the page's own data and
+may change between releases. Use `--output` CSV for anything long-lived.
+
 ## Profiling output
 
 ```bash
